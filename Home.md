@@ -23,7 +23,7 @@ Our goal is to build an Android event lottery app for community centres. Instead
 | CCID | GitHub Username |
 |---|---|
 | kmjosep1 | KennethJ1 |
-| <CCID> | <Collaborator 2> |
+| fmansoor | fmansoor-03 |
 | <CCID> | <Collaborator 3> |
 | <CCID> | <Collaborator 4> |
 | <CCID> | <Collaborator 5> |
