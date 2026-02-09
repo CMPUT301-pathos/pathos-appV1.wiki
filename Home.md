@@ -40,14 +40,14 @@ Our goal is to build an Android event lottery app for community centres. Instead
 > - Every single user story needs to be in the ‘backlog.’
 > - Describe/set up risk level
 > - Half of the user stories need to be done by part 3
-> - The rest is basically envisioning how our app is gonna look 
+- The rest is basically envisioning how our app is gonna look 
 
 Meeting 2 (Feb 6, 2026):
-Went over project 2 requirements
-Split into groups of 2 
-Ui stuff (Fawaz, Edwin)
-Object-oriented analysis (Kenneth, Dimitry)
-Backlog (Hasrat, Georgy)
-Each group should figure out different subtasks by Sunday (Feb 8th, 2026)
+* Went over project 2 requirements
+* Split into groups of 2 
+> Ui stuff (Fawaz, Edwin)
+> Object-oriented analysis (Kenneth, Dimitry)
+> Backlog (Hasrat, Georgy)
+* Each group should figure out different subtasks by Sunday (Feb 8th, 2026)
 
 Meeting 3 (Feb 9, 2026):
