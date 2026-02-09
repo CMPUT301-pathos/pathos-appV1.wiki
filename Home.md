@@ -13,7 +13,7 @@ Our goal is to build an Android event lottery app for community centres. Instead
 - UI Mockups + Storyboards
 - CRC Cards
 - UML Diagram
-- Meeting Notes / Decisions
+- [Meeting Notes / Decisions](#meeting-notes--decisions)
 - Iteration Plan (Checkpoint + Final)
 
 ---
