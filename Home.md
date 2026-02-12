@@ -50,4 +50,6 @@ Meeting 2 (Feb 6, 2026):
 > Backlog (Hasrat, Georgy)
 * Each group should figure out different subtasks by Sunday (Feb 8th, 2026)
 
-Meeting 3 (Feb 9, 2026):
+Meeting 3 (Feb 11, 2026):
+* Meeting with TA to go over what we have done so far (individually)
+* Going over Poject mess with TA
