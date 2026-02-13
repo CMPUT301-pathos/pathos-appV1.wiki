@@ -32,19 +32,20 @@ These CRC cards cover the full project problem description (entrant, organizer, 
 
 | Responsibilities | Collaborators |
 |---|---|
+| Create an event (organizer) | OrganizerEventController |
 | Store event identity (eventId) and basic info (name, description, time/place, price) | EventRepository |
 | Store registration window (open/close dates) | EventRepository |
-| Store capacity and optional waiting list limit | EventRepository |
-| Store organizerId reference | OrganizerProfile |
-| Store poster reference (optional) | PosterService |
-| Store settings (geolocation required on/off) | GeoService |
-| Provide derived status (registration open/closed) | EventController |
+| Store event capacity | EventRepository |
+| Store organizerId reference | Organizer extending UserProfile |
+| Store geolocation (geolocation required on/off) | GeoService, Entrant extending UserProfile, WaitingListRepository |
+| Provide event registration status (registration is open/closed) | EventController |
+| Store poster event reference | EventService | 
 
 ### UserProfile
 
 | Responsibilities | Collaborators |
 |---|---|
-| Store personal info (name, email, optional phone) | ProfileRepository |
+| Store entrant info (name, email, optional phone) | ProfileRepository |
 | Store role (entrant/organizer/admin) | RoleService |
 | Store notification preference (opt-in/opt-out) | NotificationService |
 | Store deviceId association | DeviceIdentityService |
@@ -55,7 +56,7 @@ These CRC cards cover the full project problem description (entrant, organizer, 
 |---|---|
 | Represent an entrant’s membership in an event waiting list | WaitingListRepository |
 | Store join time | WaitingListRepository |
-| Store optional join location | GeoService |
+| Store join location | GeoService, Event |
 | Store status (waiting/invited/accepted/declined/cancelled) | LotteryService |
 
 ### NotificationRecord
@@ -67,13 +68,12 @@ These CRC cards cover the full project problem description (entrant, organizer, 
 
 ---
 
-# Persistence (Firebase / Storage)
+# (Firebase / Storage)
 
 ### EventRepository
 
 | Responsibilities | Collaborators |
 |---|---|
-| Create an event (organizer) | OrganizerEventController |
 | Fetch/browse events (entrant/admin) | EventController |
 | Update event fields (dates, capacity, settings) | OrganizerEventController |
 | Delete events (admin) | AdminController |
@@ -94,7 +94,7 @@ These CRC cards cover the full project problem description (entrant, organizer, 
 | Remove entrant from waiting list | WaitingListController |
 | Query waiting list count for an event | WaitingListController |
 | Query entrants by status (waiting/invited/accepted/declined/cancelled) | LotteryService |
-| Persist status transitions (invited → accepted/declined etc.) | LotteryService |
+| Persist status transitions (invited -> accepted/declined OR waiting/cancelled) | LotteryService |
 
 ### ImageStorageRepository
 
@@ -122,8 +122,11 @@ These CRC cards cover the full project problem description (entrant, organizer, 
 | Provide stable device-based identity (no username/password) | ProfileRepository |
 | Link deviceId to profile | ProfileController |
 | Help prevent duplicate waiting list joins per event | WaitingListController |
+| Store device geolocation if setting is turned on  | Geolocation | 
 
 ### RoleService
+
+This one we will look over, device based determination of Role seems difficult 
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -135,24 +138,25 @@ These CRC cards cover the full project problem description (entrant, organizer, 
 | Responsibilities | Collaborators |
 |---|---|
 | Generate promotional QR code for an event | EventRepository |
-| Decode scanned QR code into eventId | EventRepository |
+| Decode scanned QR code into eventId | Event |
 | Validate scanned code corresponds to an existing event | EventRepository |
 
-### GeoService (Optional)
+### GeoService 
 
 | Responsibilities | Collaborators |
 |---|---|
-| Capture join location when entrant joins waiting list (if enabled) | WaitingListController |
-| Enforce geolocation requirement for events that enable it | WaitingListController |
+| Capture join location when entrant joins waiting list  | WaitingListController |
+| Enforce geolocation requirement for events that also require it | WaitingListController |
 | Provide join-location data for organizer map view | OrganizerWaitingListController |
 
 ### LotteryService
 
 | Responsibilities | Collaborators |
 |---|---|
-| Randomly select N entrants from waiting list (pooling/draw) | WaitingListRepository |
+| Randomly select N entrants from waiting list for an Event (pooling/draw) | WaitingListRepository |
 | Mark selected entrants as invited | WaitingListRepository |
-| Handle accept invitation (invited → accepted) | WaitingListRepository |
+| Send out notification that entrant was invited | NotificationService |
+| Handle accept invitation (invited -> accepted) | WaitingListRepository |
 | Handle decline invitation (invited → declined) | WaitingListRepository |
 | Draw replacement when someone declines/cancels | WaitingListRepository |
 | Provide invited/accepted/cancelled/final lists | OrganizerLotteryController |
@@ -162,13 +166,14 @@ These CRC cards cover the full project problem description (entrant, organizer, 
 
 | Responsibilities | Collaborators |
 |---|---|
-| Notify entrants when they win (invited) | NotificationLogRepository |
-| Notify entrants when they lose (not selected) | NotificationLogRepository |
+| Notify entrants when they are invited | NotificationLogRepository |
+| Notify entrants when they are  not selected | NotificationLogRepository |
 | Send organizer broadcasts (all waiting / selected / cancelled) | NotificationLogRepository |
-| Respect entrant opt-out preference | ProfileRepository |
 | Trigger notifications when lottery state changes | LotteryService |
 
 ### ExportService
+
+This one might need to be edited 
 
 | Responsibilities | Collaborators |
 |---|---|
@@ -185,7 +190,7 @@ These CRC cards cover the full project problem description (entrant, organizer, 
 
 ---
 
-# Controllers (Use-Case Coordinators)
+# Controllers
 
 ### EventController
 
@@ -196,13 +201,6 @@ These CRC cards cover the full project problem description (entrant, organizer, 
 | Determine if registration is open/closed | Event |
 | Apply basic filtering (interests/availability) | EventFilterService |
 
-### EventFilterService
-
-| Responsibilities | Collaborators |
-|---|---|
-| Filter events by availability (registration window/date) | EventController |
-| Filter events by interests/tags (if implemented) | EventController |
-| Return filtered event list to UI | EventBrowseActivity |
 
 ### WaitingListController
 
@@ -211,8 +209,7 @@ These CRC cards cover the full project problem description (entrant, organizer, 
 | Join waiting list for event | WaitingListRepository |
 | Leave waiting list for event | WaitingListRepository |
 | Prevent duplicate joins for same event | DeviceIdentityService |
-| Enforce optional waiting list limit | Event |
-| Store join metadata (time + optional geo) | GeoService |
+| Store join metadata (time + geo(if enforced) | GeoService |
 | Provide waiting list count to UI | WaitingListRepository |
 
 ### ProfileController
@@ -230,7 +227,7 @@ These CRC cards cover the full project problem description (entrant, organizer, 
 |---|---|
 | Create/publish a new event | EventRepository |
 | Set registration period | EventRepository |
-| Set capacity + optional waiting list limit | EventRepository |
+| Set capacity | EventRepository |
 | Enable/disable geolocation requirement | EventRepository |
 | Generate promotional QR code after publish | QRCodeService |
 | Attach/update poster reference | PosterService |
@@ -274,77 +271,7 @@ These CRC cards cover the full project problem description (entrant, organizer, 
 
 # UI (Screens)
 
-### EventBrowseActivity
 
-| Responsibilities | Collaborators |
-|---|---|
-| Display list of events an entrant can join | EventController |
-| Provide filtering UI (interests/availability) | EventFilterService |
-| Open event details | NavigationController |
-
-### EventDetailsActivity
-
-| Responsibilities | Collaborators |
-|---|---|
-| Display event details (including poster) | EventController |
-| Show waiting list count | WaitingListController |
-| Join/leave waiting list | WaitingListController |
-| Show lottery guideline/criteria text | LotteryService |
-| Accept/decline invitation (if invited) | LotteryService |
-
-### QRScanActivity
-
-| Responsibilities | Collaborators |
-|---|---|
-| Scan promotional QR code | QRScanController |
-| Open EventDetailsActivity for scanned event | QRCodeService |
-
-### ProfileActivity
-
-| Responsibilities | Collaborators |
-|---|---|
-| Display profile information | ProfileController |
-| Edit profile information | ProfileController |
-| Delete profile | ProfileController |
-| Toggle notification opt-out | NotificationService |
-
-### OrganizerCreateEventActivity
-
-| Responsibilities | Collaborators |
-|---|---|
-| Collect event info + reg window + capacity | OrganizerEventController |
-| Publish event | OrganizerEventController |
-| Show generated QR code | QRCodeService |
-| Upload/update poster | PosterService |
-
-### OrganizerDashboardActivity
-
-| Responsibilities | Collaborators |
-|---|---|
-| List organizer’s events | OrganizerEventController |
-| Navigate to waiting list view | OrganizerWaitingListController |
-| Navigate to lottery/draw/results | OrganizerLotteryController |
-
-### AdminDashboardActivity
-
-| Responsibilities | Collaborators |
-|---|---|
-| Browse/manage events, profiles, images | AdminController |
-| View notification logs | AdminController |
-
-### NavigationController
-
-| Responsibilities | Collaborators |
-|---|---|
-| Route user to entrant vs organizer vs admin flows | RoleService |
-| Handle transitions between activities | Activities |
-
-### QRScanController
-
-| Responsibilities | Collaborators |
-|---|---|
-| Receive scan result and resolve to eventId | QRCodeService |
-| Navigate to EventDetailsActivity | NavigationController |
 
 
 
