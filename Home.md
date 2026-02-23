@@ -42,7 +42,7 @@ Our goal is to build an Android event lottery app for community centres. Instead
 > - Half of the user stories need to be done by part 3
 - The rest is basically envisioning how our app is gonna look 
 
-Meeting 2 (Feb 6, 2026):
+**Meeting 2 (Feb 6, 2026)**:
 * Went over project 2 requirements
 * Split into groups of 2 
 > Ui stuff (Fawaz, Edwin)
@@ -50,6 +50,13 @@ Meeting 2 (Feb 6, 2026):
 > Backlog (Hasrat, Georgy)
 * Each group should figure out different subtasks by Sunday (Feb 8th, 2026)
 
-Meeting 3 (Feb 11, 2026):
+**Meeting 3 (Feb 11, 2026)**:
 * Meeting with TA to go over what we have done so far (individually)
 * Going over Poject mess with TA
+
+**Meeting 4 (Feb 22, 2026)**:
+* Combining the three projects into one
+* Waiting on user interface completion 
+* Resolving confusion with admin signing up
+* Get ready to upload the mockup to the wiki 
+* Confirm everything with the TA before Tuesday
