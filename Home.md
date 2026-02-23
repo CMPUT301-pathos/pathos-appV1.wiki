@@ -10,7 +10,7 @@ Our goal is to build an Android event lottery app for community centres. Instead
 
 ## Quick Links
 - Product Backlog
-- UI Mockups + Storyboards
+- [UI Mockups + Storyboards](https://github.com/CMPUT301-pathos/pathos-appV1/wiki/UI-mockups---storyboards)
 - CRC Cards
 - UML Diagram
 - [Meeting Notes / Decisions](#meeting-notes--decisions)
