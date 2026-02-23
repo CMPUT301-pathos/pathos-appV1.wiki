@@ -1,279 +1,271 @@
-# Template for CRC cards
+# CRC Cards — Pathos Event Lottery (Project Part 2)
 
-***
-
-# <Subsystem Name>
-
-### <ClassName>
-
-| Responsibilities | Collaborators |
-|---|---|
-| <Responsibility 1 (one sentence)> | <Collaborator 1> |
-| <Responsibility 2 (one sentence)> | <Collaborator 2> |
-| <Responsibility 3 (one sentence)> | <Collaborator 3> |
-| <Responsibility 4 (one sentence)> | <Collaborator 4> |
-| <Responsibility 5 (one sentence)> | <Collaborator 5> |
-
-# CRC Cards
-
-This page lists our CRC cards (Class–Responsibility–Collaborator) for the Event Lottery System application.
-
----
-
-# CRC Cards — Pathos Event Lottery
-
-These CRC cards cover the full project problem description (entrant, organizer, admin), including lottery/pooling, QR scanning, Firebase, image upload, notifications, and optional geolocation.
+This page documents our **initial object-oriented analysis** using CRC cards (Class–Responsibility–Collaborator), focusing on the **most important anticipated classes** from the project description: lottery/pooling, QR scanning, Firebase persistence, image upload, notifications, and optional geolocation.
 
 ---
 
 # Domain Models
 
-### Event
+## Event
 
 | Responsibilities | Collaborators |
 |---|---|
-| Create an event (organizer) | OrganizerEventController |
-| Store event identity (eventId) and basic info (name, description, time/place, price) | EventRepository |
-| Store registration window (open/close dates) | EventRepository |
-| Store event capacity | EventRepository |
-| Store organizerId reference | Organizer extending UserProfile |
-| Store geolocation (geolocation required on/off) | GeoService, Entrant extending UserProfile, WaitingListRepository |
-| Provide event registration status (registration is open/closed) | EventController |
-| Store poster event reference | EventService | 
+| Hold event details and rules (name/description/time/place/price/capacity) | EventRepository |
+| Track registration window and expose whether registration is open/closed | EventRepository, EventController |
+| Reference organizer identity (organizerId) | ProfileRepository, PathosRoleGate |
+| Reference optional poster and optional geolocation requirement | PosterService, GeoJoinPolicy |
+| Provide summary/details for browsing and QR landing page | EventController, BeaconQrService |
 
-### UserProfile
+## UserProfile
 
 | Responsibilities | Collaborators |
 |---|---|
-| Store entrant info (name, email, optional phone) | ProfileRepository |
-| Store role (entrant/organizer/admin) | RoleService |
-| Store notification preference (opt-in/opt-out) | NotificationService |
-| Store deviceId association | DeviceIdentityService |
+| Store user info (name, email, optional phone) | ProfileRepository |
+| Associate a stable device identity to the user profile | DeviceIdentityService, ProfileController |
+| Store role flags (entrant/organizer/admin) used for permission gating | PathosRoleGate, ProfileRepository |
+| Store notification preferences (opt-in/opt-out) | NotifyPreferences, PathosNotifyService |
+| Maintain participation history (joined/selected/accepted/declined) | WaitListRepository, EventRepository |
 
-### WaitingListEntry
-
-| Responsibilities | Collaborators |
-|---|---|
-| Represent an entrant’s membership in an event waiting list | WaitingListRepository |
-| Store join time | WaitingListRepository |
-| Store join location | GeoService, Event |
-| Store status (waiting/invited/accepted/declined/cancelled) | LotteryService |
-
-### NotificationRecord
+## WaitListRecord
 
 | Responsibilities | Collaborators |
 |---|---|
-| Record a notification sent (type, eventId, recipientId, time) | NotificationLogRepository |
-| Support admin review of notifications | AdminController |
+| Represent a user’s participation in an event (waiting/invited/accepted/declined/cancelled) | WaitListRepository, EventRepository |
+| Store join metadata (join time + optional join location) | GeoAuditLog, GeoService |
+| Support state transitions driven by the lottery process | PathosRaffleService |
+| Provide organizer views of entrants by status | OrganizerLotteryController |
+| Provide entrant-facing selection/status information | EventController, ProfileController |
+
+## NotificationRecord
+
+| Responsibilities | Collaborators |
+|---|---|
+| Record notification deliveries (type, eventId, recipientId, time) | NotificationLogRepository |
+| Support admin review/auditing of notifications | AdminModerationController |
+| Support debugging (evidence that a notification was sent) | PathosNotifyService |
+| Support filtering by event/recipient/type | NotificationLogRepository |
+| Enable future “in-app notification history” view | ProfileController |
 
 ---
 
-# (Firebase / Storage)
+# Firebase / Storage (Persistence Layer)
 
-### EventRepository
-
-| Responsibilities | Collaborators |
-|---|---|
-| Fetch/browse events (entrant/admin) | EventController |
-| Update event fields (dates, capacity, settings) | OrganizerEventController |
-| Delete events (admin) | AdminController |
-
-### ProfileRepository
+## EventRepository
 
 | Responsibilities | Collaborators |
 |---|---|
-| Create/update profiles | ProfileController |
-| Fetch profiles (admin browse) | AdminController |
-| Delete profiles (entrant or admin) | AdminController |
+| Create/read/update events in Firestore | FirestoreGateway, OrganizerEventController |
+| Provide event browsing queries (entrant/admin) | EventController, AdminModerationController |
+| Persist event rule changes (window, capacity, geo requirement) | OrganizerEventController, GeoJoinPolicy |
+| Remove events (and associated records as designed) | AdminModerationController, PosterService |
+| Provide event lookup for QR scans | BeaconQrService |
 
-### WaitingListRepository
-
-| Responsibilities | Collaborators |
-|---|---|
-| Add entrant to waiting list | WaitingListController |
-| Remove entrant from waiting list | WaitingListController |
-| Query waiting list count for an event | WaitingListController |
-| Query entrants by status (waiting/invited/accepted/declined/cancelled) | LotteryService |
-| Persist status transitions (invited -> accepted/declined OR waiting/cancelled) | LotteryService |
-
-### ImageStorageRepository
+## ProfileRepository
 
 | Responsibilities | Collaborators |
 |---|---|
-| Upload event poster images | PosterService |
-| Replace/update poster images | PosterService |
-| Delete poster images (admin) | AdminController |
+| Create/read/update/delete profiles | ProfileController |
+| Provide role and preferences for access control | PathosRoleGate |
+| Support admin browsing and removal of profiles | AdminModerationController |
+| Provide contact fields for roster export | CsvExportService |
+| Support deviceId → profile lookup | DeviceIdentityService |
 
-### NotificationLogRepository
+## WaitListRepository
 
 | Responsibilities | Collaborators |
 |---|---|
-| Store notification records | NotificationService |
-| Query notification logs for admin review | AdminController |
+| Add/remove a user’s participation for an event | WaitingListController |
+| Query counts and lists by status (waiting/invited/accepted/etc.) | EventController, OrganizerLotteryController |
+| Persist state transitions (invited → accepted/declined, etc.) | PathosRaffleService |
+| Enforce “no duplicate join per user/event” at storage level | DeviceIdentityService |
+| Provide final roster data for export | CsvExportService |
+
+## ImageStorageRepository
+
+| Responsibilities | Collaborators |
+|---|---|
+| Upload and fetch poster image assets (Firebase Storage) | PosterService |
+| Replace/update poster images | PosterService, OrganizerEventController |
+| Delete poster images (admin moderation or event removal) | AdminModerationController, PosterService |
+| Return stable image references/URLs to display | PosterService |
+| Support cleanup when an event is removed | EventRepository, PosterService |
+
+## NotificationLogRepository
+
+| Responsibilities | Collaborators |
+|---|---|
+| Persist NotificationRecord entries | PathosNotifyService |
+| Query logs for admin auditing | AdminModerationController |
+| Filter logs by event/recipient/type | AdminModerationController |
+| Provide evidence for “notification was sent” | PathosNotifyService |
+| Support future “in-app notifications inbox” | ProfileController |
 
 ---
 
 # Core Services (Feature Logic)
 
-### DeviceIdentityService
+## DeviceIdentityService
 
 | Responsibilities | Collaborators |
 |---|---|
 | Provide stable device-based identity (no username/password) | ProfileRepository |
-| Link deviceId to profile | ProfileController |
-| Help prevent duplicate waiting list joins per event | WaitingListController |
-| Store device geolocation if setting is turned on  | Geolocation | 
+| Link deviceId to a profile (create if needed) | ProfileController |
+| Prevent duplicate waiting list joins for the same event | WaitingListController |
+| Provide identity lookups to other services/controllers | PathosRoleGate, BeaconQrService |
+| Support future privacy-safe identifiers if needed | ProfileRepository |
 
-### RoleService
-
-This one we will look over, device based determination of Role seems difficult 
-
-| Responsibilities | Collaborators |
-|---|---|
-| Determine current user’s role (entrant/organizer/admin) | ProfileRepository |
-| Gate access to organizer/admin actions | NavigationController |
-
-### QRCodeService
+## PathosRoleGate
 
 | Responsibilities | Collaborators |
 |---|---|
-| Generate promotional QR code for an event | EventRepository |
-| Decode scanned QR code into eventId | Event |
-| Validate scanned code corresponds to an existing event | EventRepository |
+| Determine current user role (entrant/organizer/admin) | ProfileRepository |
+| Enforce organizer/admin-only actions | Organizer controllers, AdminModerationController |
+| Centralize permission checks across the app | All controllers |
+| Provide reusable “canEditEvent(eventId)” checks | EventRepository |
+| Support future role extensions/policies | — |
 
-### GeoService 
-
-| Responsibilities | Collaborators |
-|---|---|
-| Capture join location when entrant joins waiting list  | WaitingListController |
-| Enforce geolocation requirement for events that also require it | WaitingListController |
-| Provide join-location data for organizer map view | OrganizerWaitingListController |
-
-### LotteryService
+## BeaconQrService *(QR generation + scan resolution)*
 
 | Responsibilities | Collaborators |
 |---|---|
-| Randomly select N entrants from waiting list for an Event (pooling/draw) | WaitingListRepository |
-| Mark selected entrants as invited | WaitingListRepository |
-| Send out notification that entrant was invited | NotificationService |
-| Handle accept invitation (invited -> accepted) | WaitingListRepository |
-| Handle decline invitation (invited → declined) | WaitingListRepository |
-| Draw replacement when someone declines/cancels | WaitingListRepository |
-| Provide invited/accepted/cancelled/final lists | OrganizerLotteryController |
-| Provide “selection criteria/guidelines” text for entrants | EventDetailsActivity |
+| Generate a promotional QR payload for an event | EventRepository |
+| Decode scanned QR payload into an eventId | QrPayloadCodec, EventRepository |
+| Validate the scanned code points to an existing event | EventRepository |
+| Support “scan → view details → join waiting list” flow | EventController, WaitingListController |
+| Support QR regeneration on republish (if needed) | OrganizerEventController |
 
-### NotificationService
+## GeoJoinPolicy
 
 | Responsibilities | Collaborators |
 |---|---|
-| Notify entrants when they are invited | NotificationLogRepository |
-| Notify entrants when they are  not selected | NotificationLogRepository |
-| Send organizer broadcasts (all waiting / selected / cancelled) | NotificationLogRepository |
-| Trigger notifications when lottery state changes | LotteryService |
+| Represent whether an event requires geo verification | EventRepository, Event |
+| Evaluate whether a join attempt satisfies geo rules | GeoService, WaitingListController |
+| Keep geo rule logic consistent across join flows | WaitingListController |
+| Allow organizer to enable/disable requirement | OrganizerEventController |
+| Provide rule explanation text (optional) | EventController |
 
-### ExportService
-
-This one might need to be edited 
-
-| Responsibilities | Collaborators |
-|---|---|
-| Export final enrolled/accepted list as CSV | LotteryService |
-| Pull contact info for export (if included) | ProfileRepository |
-
-### PosterService
+## GeoService
 
 | Responsibilities | Collaborators |
 |---|---|
-| Upload poster image for an event | ImageStorageRepository |
-| Update/replace poster image | ImageStorageRepository |
-| Provide poster reference to event details | EventRepository |
+| Capture join location when user joins waiting list (if enabled) | WaitingListController |
+| Store join-location data for organizer map view | GeoAuditLog, OrganizerWaitListController |
+| Enforce requirement through GeoJoinPolicy | GeoJoinPolicy |
+| Provide map-friendly location summaries (privacy-aware) | OrganizerWaitListController |
+| Fail gracefully when location is unavailable | WaitingListController |
+
+## PathosRaffleService *(pooling/lottery engine)*
+
+| Responsibilities | Collaborators |
+|---|---|
+| Select N entrants from waiting list when registration closes | WaitListRepository, RandomSource |
+| Issue invitations and update participation state | WaitListRepository, WaitListRecord |
+| Handle accept/decline transitions and draw replacements | WaitListRepository |
+| Trigger notifications when lottery state changes | PathosNotifyService |
+| Provide invited/accepted/cancelled/final lists to organizer | OrganizerLotteryController |
+
+## PathosNotifyService *(notifications + logging)*
+
+| Responsibilities | Collaborators |
+|---|---|
+| Notify entrants when invited (win) or not selected (lose) | NotificationLogRepository |
+| Send organizer broadcasts (waiting/selected/cancelled) | OrganizerLotteryController |
+| Respect user opt-out preferences | NotifyPreferences, UserProfile |
+| Persist a log record for each notification delivered | NotificationLogRepository |
+| Provide admin-readable audit trail | AdminModerationController |
+
+## CsvExportService
+
+| Responsibilities | Collaborators |
+|---|---|
+| Export final accepted roster for an event as CSV | WaitListRepository, EventRepository |
+| Pull entrant contact info for export (if included) | ProfileRepository |
+| Format consistent CSV columns | CsvFormatter |
+| Enforce organizer permission before export | PathosRoleGate |
+| Optionally export cancelled list | WaitListRepository |
+
+## PosterService
+
+| Responsibilities | Collaborators |
+|---|---|
+| Upload poster image and attach reference to an event | ImageStorageRepository, EventRepository |
+| Replace/update poster image for an event | ImageStorageRepository, EventRepository |
+| Provide poster reference/URL for event details UI | EventController |
+| Delete poster on admin removal or event deletion | AdminModerationController, ImageStorageRepository |
+| Validate file type/size constraints | FilePolicy |
 
 ---
 
-# Controllers
+# Controllers (Thin Coordination Layer)
 
-### EventController
+## EventController
 
 | Responsibilities | Collaborators |
 |---|---|
-| Browse events list (entrant/admin) | EventRepository |
-| Provide event details to UI | EventRepository |
-| Determine if registration is open/closed | Event |
+| Provide event browsing and event details data to UI | EventRepository |
+| Determine and expose registration status (open/closed) | Event |
 | Apply basic filtering (interests/availability) | EventFilterService |
+| Support QR landing page event display | BeaconQrService |
+| Provide entrant-facing counts/status summary | WaitListRepository |
 
-
-### WaitingListController
+## WaitingListController
 
 | Responsibilities | Collaborators |
 |---|---|
-| Join waiting list for event | WaitingListRepository |
-| Leave waiting list for event | WaitingListRepository |
+| Join waiting list for an event | WaitListRepository |
+| Leave waiting list for an event | WaitListRepository |
 | Prevent duplicate joins for same event | DeviceIdentityService |
-| Store join metadata (time + geo(if enforced) | GeoService |
-| Provide waiting list count to UI | WaitingListRepository |
+| Capture join metadata (time + optional location) | GeoService |
+| Provide waiting list counts to UI | WaitListRepository |
 
-### ProfileController
+## ProfileController
 
 | Responsibilities | Collaborators |
 |---|---|
-| Create profile (name/email/phone optional) | ProfileRepository |
-| Update profile info | ProfileRepository |
+| Create and update user profile information | ProfileRepository |
 | Delete profile (entrant request) | ProfileRepository |
-| Toggle notification opt-out | NotificationService |
+| Toggle notification preferences (opt-in/opt-out) | PathosNotifyService |
+| Provide profile history data (past events/status) | WaitListRepository |
+| Connect device identity to profile | DeviceIdentityService |
 
-### OrganizerEventController
-
-| Responsibilities | Collaborators |
-|---|---|
-| Create/publish a new event | EventRepository |
-| Set registration period | EventRepository |
-| Set capacity | EventRepository |
-| Enable/disable geolocation requirement | EventRepository |
-| Generate promotional QR code after publish | QRCodeService |
-| Attach/update poster reference | PosterService |
-
-### OrganizerWaitingListController
+## OrganizerEventController
 
 | Responsibilities | Collaborators |
 |---|---|
-| View entrants on waiting list | WaitingListRepository |
-| View waiting list count and basic stats | WaitingListRepository |
+| Create/publish and update event settings | EventRepository |
+| Configure registration period and capacity | EventRepository |
+| Enable/disable geolocation requirement | GeoJoinPolicy, EventRepository |
+| Generate promotional QR after publish | BeaconQrService |
+| Attach/update poster | PosterService |
+
+## OrganizerWaitListController
+
+| Responsibilities | Collaborators |
+|---|---|
+| View entrants on waiting list by status | WaitListRepository |
+| View waiting list count and basic stats | WaitListRepository |
 | View join-location map (optional) | GeoService |
+| Filter/sort entrants list for organizer needs | WaitListRepository |
+| Provide quick access to invited/accepted/cancelled lists | OrganizerLotteryController |
 
-### OrganizerLotteryController
-
-| Responsibilities | Collaborators |
-|---|---|
-| Set draw size (sample N attendees) | LotteryService |
-| Trigger draw when registration closes | LotteryService |
-| View invited list | WaitingListRepository |
-| View cancelled list | WaitingListRepository |
-| View final accepted/enrolled list | WaitingListRepository |
-| Cancel entrants that did not sign up (if supported) | LotteryService |
-| Export final list as CSV | ExportService |
-| Notify chosen entrants | NotificationService |
-| Broadcast messages (waiting/selected/cancelled) | NotificationService |
-
-### AdminController
+## OrganizerLotteryController
 
 | Responsibilities | Collaborators |
 |---|---|
-| Remove events | EventRepository |
+| Configure draw size and trigger lottery draw | PathosRaffleService |
+| View invited/cancelled/final lists | WaitListRepository |
+| Cancel entrants who did not sign up (if supported) | PathosRaffleService |
+| Export final roster as CSV | CsvExportService |
+| Send group notifications (waiting/selected/cancelled) | PathosNotifyService |
+
+## AdminModerationController
+
+| Responsibilities | Collaborators |
+|---|---|
+| Remove events and associated assets/records | EventRepository, PosterService |
 | Remove profiles | ProfileRepository |
 | Remove images | ImageStorageRepository |
-| Browse events | EventRepository |
-| Browse profiles | ProfileRepository |
-| Browse images | ImageStorageRepository |
-| Remove organizers that violate policy | ProfileRepository |
-| Review logs of notifications sent | NotificationLogRepository |
+| Browse events/profiles/images | Repositories |
+| Review notification logs | NotificationLogRepository |
 
 ---
-
-# UI (Screens)
-
-
-
-
-
-
-
