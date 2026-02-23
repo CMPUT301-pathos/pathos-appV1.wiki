@@ -26,7 +26,7 @@ Our goal is to build an Android event lottery app for community centres. Instead
 | fmansoor | fmansoor-03 |
 | limanets | DimaLimanets |
 | herohii| Sadovod1 |
-| <CCID> | <Collaborator 5> |
+| hasratsi | hasratsi-del |
 | <CCID> | <Collaborator 6> |
 
 ## Meeting Notes / Decisions
