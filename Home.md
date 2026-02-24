@@ -21,9 +21,9 @@ Our goal is to build an Android event lottery app for community centres. Instead
 
 ### **Risk Level**
 
-Risk Level - Low – Low risk of incompletion
-Risk Level - Moderate – Moderate risk of incompletion
-Risk Level - High – High risk of incompletion
+* Risk Level - Low – Low risk of incompletion
+* Risk Level - Moderate – Moderate risk of incompletion
+* Risk Level - High – High risk of incompletion
 
 ### **Story Points**
 
