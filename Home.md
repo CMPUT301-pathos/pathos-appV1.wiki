@@ -27,13 +27,13 @@ Risk Level - High – High risk of incompletion
 
 ###  **Story Points**
 
-Story Points - 1 – Worth 1 Story Point
-Story Points - 2 – Worth 2 Story Points
-Story Points - 3 – Worth 3 Story Points
-Story Points - 4 – Worth 4 Story Points
-Story Points - 5 – Worth 5 Story Points
-Story Points - 6 – Worth 6 Story Points
-Story Points - 7 – Worth 7 Story Points
+****Story Points - 1 – Worth 1 Story Point****
+****Story Points - 2 – Worth 2 Story Points****
+****Story Points - 3 – Worth 3 Story Points****
+****Story Points - 4 – Worth 4 Story Points****
+****Story Points - 5 – Worth 5 Story Points****
+****Story Points - 6 – Worth 6 Story Points****
+****Story Points - 7 – Worth 7 Story Points****
 ------
 
 ## Members
