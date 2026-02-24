@@ -17,15 +17,15 @@ Our goal is to build an Android event lottery app for community centres. Instead
 - Iteration Plan (Checkpoint + Final)
 
 ---
-##INFO ON LABELS
+## **INFO ON LABELS**
 
-##Risk Level
+### **Risk Level**
 
 Risk Level - Low – Low risk of incompletion
 Risk Level - Moderate – Moderate risk of incompletion
 Risk Level - High – High risk of incompletion
 
-##Story Points
+###  **Story Points**
 
 Story Points - 1 – Worth 1 Story Point
 Story Points - 2 – Worth 2 Story Points
