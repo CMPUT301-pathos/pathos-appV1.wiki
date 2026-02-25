@@ -43,7 +43,7 @@ Our goal is to build an Android event lottery app for community centres. Instead
 | kmjosep1 | KennethJ1 |
 | fmansoor | fmansoor-03 |
 | limanets | DimaLimanets |
-| herohii| Sadovod1 |
+| heorhii| Sadovod1 |
 | hasratsi | hasratsi-del |
 | esdavid | esdavid1307 |
 
