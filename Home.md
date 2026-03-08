@@ -93,3 +93,13 @@ Our goal is to build an Android event lottery app for community centres. Instead
 * Start assigning user stories to be completed for the halfway point 
 * Remove the password input for the UI mockup (system should always recognize the device for returning users)
 
+**Meeting 6 (March 8th)**:
+* Going over what we did so far 
+* What can be completed this week 
+* Going over proper merge practice and unit test case practice 
+* Half of the user story needs to be working by Friday (March 8th)
+> * We need to have a cohesive ui design before the deadline
+> * Organizer and entrants need to be tied together before the deadline
+
+
+
