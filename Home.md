@@ -74,7 +74,9 @@ Our goal is to build an Android event lottery app for community centres. Instead
 
 * [UI Story Board Mockup w/ Work Distribution](https://github.com/orgs/CMPUT301-pathos/projects/7)
 
+UML Diagram
 
+<img width="3328" height="3117" alt="UML(no fragmnets) drawio" src="https://github.com/user-attachments/assets/869bf735-6cac-4f78-b06e-5c89375a728c" />
 
 
 ***
