@@ -49,58 +49,12 @@ Our goal is to build an Android event lottery app for community centres. Instead
 
 ## Meeting Notes / Decisions
 
-**Meeting 1 (Feb 4, 2026)**:
-- Introductions (TA: Nina)
-- 2nd project summary/ going over stuff
-> - Set up a project board on our repo
-> - User stories 
-> - Examples in the project 2 page 
-> - Every single user story needs to be in the ‘backlog.’
-> - Describe/set up risk level
-> - Half of the user stories need to be done by part 3
-- The rest is basically envisioning how our app is gonna look 
-
-**Meeting 2 (Feb 6, 2026)**:
-* Went over project 2 requirements
-* Split into groups of 2 
-> Ui stuff (Fawaz, Edwin)
-> Object-oriented analysis (Kenneth, Dimitry)
-> Backlog (Hasrat, Georgy)
-* Each group should figure out different subtasks by Sunday (Feb 8th, 2026)
-
-**Meeting 3 (Feb 11, 2026)**:
-* Meeting with TA to go over what we have done so far (individually)
-* Going over Poject mess with TA
-
-**Meeting 4 (Feb 22, 2026)**:
-* Combining the three projects into one
-* Waiting on user interface completion 
-* Resolving confusion with admin signing up
-* Get ready to upload the mockup to the wiki 
-* Confirm everything with the TA before Tuesday
-
-**Meeting 5 (Feb 25, 2026)**:
-* Going over parts 2 and 3 for the lab
-* Part 3, actually starting to code 
-* Need a codebase (user stories, should be done)
-* Comments for documentation
-* Comments for tests (every single user story needs a test case)
-* UML Diagram 
-* Product backlog 
-* If UI changes -> change the ui storyboard 
-* Setting up internal deadlines 
-* Tool use (utilizing GitHub)
-* Start assigning user stories to be completed for the halfway point 
-* Remove the password input for the UI mockup (system should always recognize the device for returning users)
-
-**Meeting 6 (March 8th)**:
-* Going over what we did so far 
-* What can be completed this week 
-* Going over proper merge practice and unit test case practice 
-* Half of the user story needs to be working by Friday (March 8th)
-> * We need to have a cohesive ui design before the deadline
-> * Organizer and entrants need to be tied together before the deadline
-> * 5 day sprint
+[Meeting 1](https://github.com/CMPUT301-pathos/pathos-appV1/wiki/Meeting-1)
+[Meeting 2](https://github.com/CMPUT301-pathos/pathos-appV1/wiki/Meeting-2)
+[Meeting 3](https://github.com/CMPUT301-pathos/pathos-appV1/wiki/Meeting-3)
+[Meeting 4](https://github.com/CMPUT301-pathos/pathos-appV1/wiki/Meeting-4)
+[Meeting 5](https://github.com/CMPUT301-pathos/pathos-appV1/wiki/Meeting-5)
+[Meeting 6](https://github.com/CMPUT301-pathos/pathos-appV1/wiki/Meeting-6)
 
 
 
