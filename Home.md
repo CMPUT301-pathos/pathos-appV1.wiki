@@ -66,7 +66,7 @@ Our goal is to build an Android event lottery app for community centres. Instead
 
 ## Project Part 3 Deliverables 
 
-* [User Stories (>50%)] (https://github.com/orgs/CMPUT301-pathos/projects/7) 
+* [User Stories (>50%)](https://github.com/orgs/CMPUT301-pathos/projects/7) 
 
 * [CRC Cards](url)
 
