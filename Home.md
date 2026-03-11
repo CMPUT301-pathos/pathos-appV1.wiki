@@ -49,12 +49,17 @@ Our goal is to build an Android event lottery app for community centres. Instead
 
 ## Meeting Notes / Decisions
 
-[Meeting 1](https://github.com/CMPUT301-pathos/pathos-appV1/wiki/Meeting-1)
-[Meeting 2](https://github.com/CMPUT301-pathos/pathos-appV1/wiki/Meeting-2)
-[Meeting 3](https://github.com/CMPUT301-pathos/pathos-appV1/wiki/Meeting-3)
-[Meeting 4](https://github.com/CMPUT301-pathos/pathos-appV1/wiki/Meeting-4)
-[Meeting 5](https://github.com/CMPUT301-pathos/pathos-appV1/wiki/Meeting-5)
-[Meeting 6](https://github.com/CMPUT301-pathos/pathos-appV1/wiki/Meeting-6)
+* [Meeting 1](https://github.com/CMPUT301-pathos/pathos-appV1/wiki/Meeting-1)
+
+* [Meeting 2](https://github.com/CMPUT301-pathos/pathos-appV1/wiki/Meeting-2)
+
+* [Meeting 3](https://github.com/CMPUT301-pathos/pathos-appV1/wiki/Meeting-3)
+
+* [Meeting 4](https://github.com/CMPUT301-pathos/pathos-appV1/wiki/Meeting-4)
+
+* [Meeting 5](https://github.com/CMPUT301-pathos/pathos-appV1/wiki/Meeting-5)
+
+* [Meeting 6](https://github.com/CMPUT301-pathos/pathos-appV1/wiki/Meeting-6)
 
 
 
