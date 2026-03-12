@@ -78,7 +78,8 @@ Our goal is to build an Android event lottery app for community centres. Instead
 
 UML Diagram
 
-<img width="3799" height="5687" alt="UML(complete) drawio" src="https://github.com/user-attachments/assets/493e8239-4429-41cf-b973-9636eb27e886" />
+
+![UMLJPEG](https://github.com/user-attachments/assets/a8ea0433-1f83-4259-8a46-24cf049d3310)
 
 
 ***
