@@ -3,7 +3,6 @@
 ## Project
 **Event Lottery System Application**
 
-This page summarizes the work completed across Sprint 1 and Sprint 2, based on the team task distribution and the completed user stories shown in the backlog screenshot.
 
 ---
 
