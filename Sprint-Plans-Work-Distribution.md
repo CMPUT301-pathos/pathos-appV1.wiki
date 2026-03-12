@@ -38,6 +38,15 @@ By the end of Sprint 1, the team had:
 ### Sprint 2 Goal
 Implement the first major set of entrant, organizer, and administrator features for the Event Lottery System.
 
+### Sprint 2 Timeline
+- **March 7 – March 11:** Core implementation of Sprint 2 user stories
+- **March 11 – March 13:** UI improvements, refinement, and reiteration on implemented user stories
+- During this refinement period, **each team member** reviewed and improved the UI and revisited the user stories they had implemented
+- **George** focused on:
+  - UML diagrams
+  - Ensuring documentation was correct for the codebase
+  - Verifying that each user story had a corresponding test case implemented
+
 ### Team Member Mapping
 - **KennethJ1** = **Kenneth Joseph**
 - **esdavid1307** = **Edwin David**
@@ -66,7 +75,7 @@ Implement the first major set of entrant, organizer, and administrator features 
 - **US 03.04.01** – As an administrator, I want to be able to browse events.
 - **US 03.05.01** – As an administrator, I want to be able to browse profiles.
 - **US 03.06.01** – As an administrator, I want to be able to browse images that are uploaded so I can remove them if necessary.
-- **US 03.07.01** – As an administrator, I want to remove organizers that violate app policy.
+- **US 03.07.01** – As an administrator I want to remove organizers that violate app policy.
 - **US 03.08.01** – As an administrator, I want to review logs of all notifications sent to entrants by organizers.
 - **US 01.02.02** – As an entrant, I want to update information such as name, email and contact information on my profile.
 - **US 01.02.03** – As an entrant, I want to have a history of events I have registered for, whether I was selected or not.
@@ -89,44 +98,64 @@ Implement the first major set of entrant, organizer, and administrator features 
 - **US 01.06.01** – As an entrant, I want to view event details within the app by scanning the promotional QR code.
 - **US 02.04.02** – As an organizer, I want to update an event poster to provide visual information to entrants.
 
+### George
+- UML diagrams for the sprint deliverables
+- Documentation review and corrections for the codebase
+- Verification that each implemented user story had a corresponding test case
+
 ---
 
-## Proposed Sprint 2 Completion Order and Dates
+## Sprint 2 Completion Dates
 
-> Note: The dates below are a **proposed implementation order** based on feature dependencies and what would make sense to complete first during Sprint 2.
+The team began Sprint 2 coding on **March 7** and completed the main implementations by **March 11**. The completion dates below reflect a reasonable implementation order based on feature dependencies and the work shown in the backlog.
 
-| Proposed Completion Date | User Story | Assignee | Reason for Order |
-|---|---|---|---|
-| 2025-10-06 | **US 02.01.01** | Kenneth Joseph | Event creation and QR generation is a core organizer feature that enables many later entrant features |
-| 2025-10-07 | **US 01.01.03** | Fawaz Mansoor | Users need to see available events before interacting with them |
-| 2025-10-08 | **US 01.01.04** | Fawaz Mansoor | Filtering is a logical extension of event browsing |
-| 2025-10-09 | **US 01.02.01** | Kenneth Joseph | Entrant profile creation is needed early for personalization and registration |
-| 2025-10-10 | **US 01.02.02** | Hasratsi | Profile update should follow initial profile setup |
-| 2025-10-11 | **US 01.02.03** | Hasratsi | Event history depends on the existence of user participation records |
-| 2025-10-12 | **US 01.02.04** | Dimitry Limanets | Profile deletion comes after basic profile management is in place |
-| 2025-10-13 | **US 01.07.01** | Kenneth Joseph | Device-based identification supports simplified login and profile continuity |
-| 2025-10-14 | **US 02.05.02** | Dimitry Limanets | Organizer lottery sampling is a key system feature once events and entrants exist |
-| 2025-10-15 | **US 02.06.01** | Edwin David | Viewing chosen entrants depends on sampling being completed |
-| 2025-10-16 | **US 01.04.01** | Fawaz Mansoor | Winner notification follows the selection of entrants |
-| 2025-10-17 | **US 01.04.02** | Fawaz Mansoor | Non-selected notifications follow the same lottery flow |
-| 2025-10-18 | **US 01.04.03** | Fawaz Mansoor | Notification preferences should come after notification flow exists |
-| 2025-10-19 | **US 01.05.01** | Dimitry Limanets | Replacement logic depends on the initial selection process |
-| 2025-10-20 | **US 01.05.02** | Fawaz Mansoor | Accepting invitations happens after entrants are notified |
-| 2025-10-21 | **US 01.05.03** | Fawaz Mansoor | Declining invitations is the companion feature to acceptance |
-| 2025-10-22 | **US 01.05.04** | Edwin David | Waitlist count becomes meaningful once entrant registration exists |
-| 2025-10-23 | **US 01.05.05** | Fawaz Mansoor | Lottery criteria display supports transparency once lottery flow is implemented |
-| 2025-10-24 | **US 02.05.03** | Dimitry Limanets | Replacement drawing logically follows decline/cancellation handling |
-| 2025-10-25 | **US 01.06.01** | Fawaz Mansoor | QR-based event detail viewing depends on QR generation being available |
-| 2025-10-26 | **US 01.06.02** | Edwin David | Signing up from event details depends on event details view being functional |
-| 2025-10-27 | **US 02.04.02** | Fawaz Mansoor | Poster update is an organizer enhancement that can be done after event creation |
-| 2025-10-28 | **US 03.04.01** | Hasratsi | Admin browsing of events should come before event moderation/removal |
-| 2025-10-29 | **US 03.05.01** | Hasratsi | Admin browsing of profiles should come before profile removal |
-| 2025-10-30 | **US 03.06.01** | Hasratsi | Admin browsing of uploaded images should come before image moderation |
-| 2025-10-31 | **US 03.01.01** | Hasratsi | Event removal depends on event administration tools being available |
-| 2025-11-01 | **US 03.02.01** | Hasratsi | Profile removal depends on profile administration tools being available |
-| 2025-11-02 | **US 03.03.01** | Hasratsi | Image removal depends on image administration tools being available |
-| 2025-11-03 | **US 03.07.01** | Hasratsi | Organizer removal is a higher-level admin control once browsing/moderation exists |
-| 2025-11-04 | **US 03.08.01** | Hasratsi | Notification log review fits after notification-related features have been implemented |
+| Completion Date | User Story | Assignee |
+|---|---|---|
+| March 7 | **US 02.01.01** – Create a new event and generate a unique promotional QR code | Kenneth Joseph |
+| March 7 | **US 01.01.03** – View a list of events available to join | Fawaz Mansoor |
+| March 7 | **US 03.04.01** – Browse events as an administrator | Hasratsi |
+| March 7 | **US 01.02.01** – Provide personal information in the app | Kenneth Joseph |
+| March 8 | **US 01.01.04** – Filter events based on interests and availability | Fawaz Mansoor |
+| March 8 | **US 01.02.02** – Update personal/contact information on profile | Hasratsi |
+| March 8 | **US 01.02.04** – Delete profile | Dimitry Limanets |
+| March 8 | **US 03.05.01** – Browse profiles as an administrator | Hasratsi |
+| March 8 | **US 03.06.01** – Browse uploaded images as an administrator | Hasratsi |
+| March 8 | **US 01.07.01** – Be identified by device without username and password | Kenneth Joseph |
+| March 9 | **US 02.05.02** – Set system to sample a specified number of attendees | Dimitry Limanets |
+| March 9 | **US 02.06.01** – View list of chosen entrants invited to apply | Edwin David |
+| March 9 | **US 01.04.01** – Receive notification when chosen | Fawaz Mansoor |
+| March 9 | **US 01.04.02** – Receive notification when not chosen | Fawaz Mansoor |
+| March 9 | **US 01.05.04** – Know total entrants on waiting list for an event | Edwin David |
+| March 9 | **US 03.01.01** – Remove events as an administrator | Hasratsi |
+| March 10 | **US 01.04.03** – Opt out of notifications from organizers and admins | Fawaz Mansoor |
+| March 10 | **US 01.05.01** – Get another chance if a selected user declines | Dimitry Limanets |
+| March 10 | **US 01.05.02** – Accept invitation to register when chosen | Fawaz Mansoor |
+| March 10 | **US 01.05.03** – Decline invitation when chosen | Fawaz Mansoor |
+| March 10 | **US 01.02.03** – View history of registered events and outcomes | Hasratsi |
+| March 10 | **US 03.02.01** – Remove profiles as an administrator | Hasratsi |
+| March 10 | **US 03.03.01** – Remove images as an administrator | Hasratsi |
+| March 11 | **US 02.05.03** – Draw replacement applicant when selected applicant cancels or rejects | Dimitry Limanets |
+| March 11 | **US 01.05.05** – Be informed about lottery selection criteria or guidelines | Fawaz Mansoor |
+| March 11 | **US 01.06.01** – View event details by scanning promotional QR code | Fawaz Mansoor |
+| March 11 | **US 01.06.02** – Sign up for an event from event details | Edwin David |
+| March 11 | **US 02.04.02** – Update an event poster | Fawaz Mansoor |
+| March 11 | **US 03.07.01** – Remove organizers that violate app policy | Hasratsi |
+| March 11 | **US 03.08.01** – Review logs of all notifications sent to entrants | Hasratsi |
+
+---
+
+## Sprint 2 Refinement and Reiteration Phase
+
+### March 11 – March 13
+After the main implementation period ended, the team spent additional time refining the sprint deliverables.
+
+During this phase:
+- **Each team member** improved the UI of the features they implemented
+- **Each team member** revisited and refined their user stories
+- The team performed reiteration and cleanup across completed functionality
+- **George** completed UML-related work, reviewed documentation quality, and ensured that implemented user stories had test cases
+
+This phase should improve consistency, polish, maintainability, and readiness for demonstration.
 
 ---
 
@@ -134,15 +163,16 @@ Implement the first major set of entrant, organizer, and administrator features 
 
 Sprint 2 focused on implementing the first major set of core features for all three system roles:
 
-- **Entrant features** such as event browsing, filtering, QR-based event viewing, profile management, notifications, and invitation handling
+- **Entrant features** such as event browsing, filtering, profile management, notifications, invitation handling, QR event viewing, and event sign-up
 - **Organizer features** such as event creation, QR generation, lottery sampling, replacement selection, poster updates, and viewing selected entrants
 - **Administrator features** such as browsing and removing events, profiles, images, organizers, and reviewing notification logs
 
-This sprint established the core system workflow for:
-1. Creating events
-2. Allowing entrants to discover and interact with events
-3. Running lottery selection
-4. Managing notification and invitation flows
-5. Supporting administrative oversight
+This sprint established the core workflow of the Event Lottery System:
+1. Organizers create events and generate QR codes
+2. Entrants browse, filter, and view events
+3. Entrants manage profiles and participate in event registration flows
+4. Organizers run the lottery and manage invitations
+5. Administrators oversee moderation and system management
+6. The team then refined UI, documentation, UML, and testing coverage during the final sprint days
 
 ---
