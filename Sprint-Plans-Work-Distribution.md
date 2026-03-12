@@ -59,7 +59,7 @@ During this same period, **George** focused on:
 ## Sprint 2 Work by Team Member
 
 ### Kenneth Joseph
--** Sprint Plan ** - Drafted sprint plan, organized work distribution, project work flow. Ruleset for change configuration management, (user implementations were to be worked on via a seperate non-target branch, then implemented into main via a pull request).
+- **Sprint Plan** - Drafted sprint plan, organized work distribution, project work flow. Ruleset for change configuration management, (user implementations were to be worked on via a seperate non-target branch, then implemented into main via a pull request).
 - **US 02.01.01** – Create a new event and generate a unique promotional QR code
 - **US 01.02.01** – Provide personal information such as name, email, and optional phone number
 - **US 01.07.01** – Be identified by device so no username and password is required
