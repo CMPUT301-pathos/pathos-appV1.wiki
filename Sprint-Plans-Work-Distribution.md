@@ -161,4 +161,58 @@ This part of the sprint was important because it helped make the app more polish
 
 ---
 
+# Sprint 3
 
+## Sprint Goal
+The goal of Sprint 3 is to address the reiterations and improvements identified by Nina, update the backlog with any remaining user stories from the project description, and complete as many remaining user stories as possible before the end of the sprint.
+
+## Sprint 3 Timeline
+- **March 18 to March 23:** Reiterations, improvements, and backlog updates
+- **March 23 to March 27:** Complete as many remaining user stories as possible
+
+During the March 18 to March 23 period, the main focus will be on reviewing existing work, making improvements based on Nina’s feedback, and adding any missing user stories from the project description into the backlog.
+
+During this phase, **Edwin, Kenneth, and Dimitry** will focus on:
+- addressing reiterations and improvements identified by Nina
+- refining already implemented functionality
+- adding any remaining new user stories from the project description onto the backlog
+
+This work is expected to be completed by **Monday, March 23**.
+
+From **March 23 to March 27**, the sprint focus will shift toward completing as many remaining user stories as possible.
+
+During this second phase:
+- **Fawaz** and **Hasrat** will join **Dimitry, Edwin, and Kenneth**
+- the team will work on implementing as many remaining user stories as possible before the sprint deadline
+- **George** will be assigned only to the **geolocation-related user stories** until **March 27**
+
+## Team Member Focus
+
+### Edwin David
+- Reiterations and improvements based on Nina’s feedback
+- Backlog updates for any remaining user stories
+- Continue implementation of remaining user stories from March 23 to March 27
+
+### Kenneth Joseph
+- Reiterations and improvements based on Nina’s feedback
+- Help organize backlog additions and sprint workflow
+- Continue implementation of remaining user stories from March 23 to March 27
+
+### Dimitry Limanets
+- Reiterations and improvements based on Nina’s feedback
+- Help refine previously completed features
+- Continue implementation of remaining user stories from March 23 to March 27
+
+### Fawaz Mansoor
+- Join Sprint 3 implementation work beginning March 23
+- Help complete as many remaining user stories as possible by March 27
+
+### Hasrat
+- Join Sprint 3 implementation work beginning March 23
+- Help complete as many remaining user stories as possible by March 27
+
+### George
+- Work only on geolocation-related user stories until March 27
+
+## Sprint 3 Summary
+Sprint 3 is focused on both refinement and completion. The first part of the sprint is dedicated to incorporating feedback, improving the current implementation, and making sure the backlog is fully updated. The second part of the sprint focuses on completing as many remaining user stories as possible, while George works specifically on the geolocation functionality through March 27.
