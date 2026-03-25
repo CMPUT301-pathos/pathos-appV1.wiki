@@ -8,7 +8,7 @@
 - One min for setup, 5 min for presentation, 1min of QA, 1min of takedown 
     - A little storyline 
     - Present the new stuff we add
-    - Backvid only for emergencies 
+    - Backup vid only for emergencies 
     - Not allowed to leave 
 - Planning on WOW factor 
     - Google Calendar notifications 
