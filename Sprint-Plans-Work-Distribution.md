@@ -180,6 +180,7 @@ During this phase, **Edwin, Kenneth, and Dimitry** will focus on:
 This work is expected to be completed by **Monday, March 23**.
 
 From **March 23 to March 27**, the sprint focus will shift toward completing as many remaining user stories as possible.
+After this period **March 27 to April 6** the sprint focus will shift to reiteration and bug fixes, along with completed documentation, and fledging out the Figma for the project. 
 
 During this second phase:
 - **Fawaz** and **Hasrat** will join **Dimitry, Edwin, and Kenneth**
@@ -212,7 +213,7 @@ During this second phase:
 - Help complete as many remaining user stories as possible by March 27
 
 ### George
-- Work only on geolocation-related user stories until March 27
+- Work only on geolocation-related user stories until March 27, did not finish, worked on UML instead.
 
 ## Sprint 3 Summary
 Sprint 3 is focused on both refinement and completion. The first part of the sprint is dedicated to incorporating feedback, improving the current implementation, and making sure the backlog is fully updated. The second part of the sprint focuses on completing as many remaining user stories as possible, while George works specifically on the geolocation functionality through March 27.
