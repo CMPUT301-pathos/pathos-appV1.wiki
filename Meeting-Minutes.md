@@ -131,8 +131,8 @@
 - Discussed presentation strategy
 
 # April 6th 
-*Tested all application functions 
-*Fixed any remaining bugs and issues 
-*Polished UI 
-*Generated javadocs 
-*Distributed workload for UML, Figma, and Wiki. 
+* Tested all application functions 
+* Fixed any remaining bugs and issues 
+* Polished UI 
+* Generated javadocs 
+* Distributed workload for UML, Figma, and Wiki. 
